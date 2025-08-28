@@ -17,18 +17,8 @@ export default function Building({ tile }: BuildingProps) {
     return config.height * Math.max(1, tile.buildingLevel);
   }, [config.height, tile.buildingLevel]);
 
-  // Color based on happiness for populated buildings
-  const buildingColor = useMemo(() => {
-    if (tile.population === 0) {
-      return config.color;
-    }
-    
-    // Interpolate between red (unhappy) and green (happy) based on happiness
-    const happiness = tile.happiness / 100;
-    const red = Math.floor(255 * (1 - happiness));
-    const green = Math.floor(255 * happiness);
-    return `rgb(${red}, ${green}, 0)`;
-  }, [config.color, tile.happiness, tile.population]);
+  // Always use the base building color to keep types distinct
+  const buildingColor = config.color;
 
 
   const renderBuilding = () => {
@@ -78,15 +68,33 @@ export default function Building({ tile }: BuildingProps) {
         // Multiple small spheres (trees)
         return (
           <group>
-            <mesh position={[0.2, 0.2, 0.2]} {...commonProps}>
+            <mesh 
+              position={[0.2, 0.2, 0.2]}
+              castShadow 
+              receiveShadow
+              onPointerEnter={() => setHoveredBuilding(tile)}
+              onPointerLeave={() => setHoveredBuilding(null)}
+            >
               <sphereGeometry args={[0.2]} />
               <meshLambertMaterial color={buildingColor} />
             </mesh>
-            <mesh position={[-0.2, 0.2, -0.2]} {...commonProps}>
+            <mesh 
+              position={[-0.2, 0.2, -0.2]}
+              castShadow 
+              receiveShadow
+              onPointerEnter={() => setHoveredBuilding(tile)}
+              onPointerLeave={() => setHoveredBuilding(null)}
+            >
               <sphereGeometry args={[0.15]} />
               <meshLambertMaterial color={buildingColor} />
             </mesh>
-            <mesh position={[0.1, 0.2, -0.3]} {...commonProps}>
+            <mesh 
+              position={[0.1, 0.2, -0.3]}
+              castShadow 
+              receiveShadow
+              onPointerEnter={() => setHoveredBuilding(tile)}
+              onPointerLeave={() => setHoveredBuilding(null)}
+            >
               <sphereGeometry args={[0.18]} />
               <meshLambertMaterial color={buildingColor} />
             </mesh>
