@@ -3,6 +3,13 @@ import { subscribeWithSelector } from "zustand/middleware";
 import { CityState, CityTile, ZoneType, BUILDING_CONFIGS } from "../cityTypes";
 import { createEmptyGrid, calculateHappiness, calculatePopulation, calculateAverageHappiness, canPlaceZone } from "../cityUtils";
 
+interface CarData {
+  id: string;
+  startPos: [number, number];
+  endPos: [number, number];
+  color: string;
+}
+
 interface CityActions {
   // Grid actions
   placeZone: (x: number, z: number, zoneType: ZoneType) => void;
@@ -21,6 +28,10 @@ interface CityActions {
   
   // Hover actions
   setHoveredBuilding: (tile: CityTile | null) => void;
+  
+  // Car actions
+  spawnCar: () => void;
+  removeCar: (id: string) => void;
 }
 
 const INITIAL_BUDGET = 10000;
@@ -39,6 +50,7 @@ export const useCityState = create<CityState & CityActions>()(
     selectedTool: ZoneType.RESIDENTIAL,
     isPlaying: false,
     hoveredBuilding: null,
+    cars: [],
 
     // Actions
     placeZone: (x: number, z: number, zoneType: ZoneType) => {
@@ -184,6 +196,50 @@ export const useCityState = create<CityState & CityActions>()(
 
     setHoveredBuilding: (tile: CityTile | null) => {
       set({ hoveredBuilding: tile });
+    },
+
+    spawnCar: () => {
+      const state = get();
+      
+      // Find all road tiles
+      const roadTiles: [number, number][] = [];
+      for (let x = 0; x < state.gridSize; x++) {
+        for (let z = 0; z < state.gridSize; z++) {
+          if (state.grid[x][z].zoneType === ZoneType.ROAD) {
+            roadTiles.push([x, z]);
+          }
+        }
+      }
+      
+      // Need at least 2 road tiles to spawn a car
+      if (roadTiles.length < 2) return;
+      
+      // Pick random start and end positions
+      const startIdx = Math.floor(Math.random() * roadTiles.length);
+      let endIdx = Math.floor(Math.random() * roadTiles.length);
+      while (endIdx === startIdx && roadTiles.length > 1) {
+        endIdx = Math.floor(Math.random() * roadTiles.length);
+      }
+      
+      const colors = ['#ff0000', '#0000ff', '#ffff00', '#ff8000', '#8000ff', '#00ff80'];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      
+      const newCar: CarData = {
+        id: `car-${Date.now()}-${Math.random()}`,
+        startPos: roadTiles[startIdx],
+        endPos: roadTiles[endIdx],
+        color: randomColor
+      };
+      
+      set(state => ({
+        cars: [...state.cars, newCar]
+      }));
+    },
+
+    removeCar: (id: string) => {
+      set(state => ({
+        cars: state.cars.filter(car => car.id !== id)
+      }));
     }
   }))
 );

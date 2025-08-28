@@ -21,6 +21,13 @@ export interface CityTile {
   lastUpdated: number;
 }
 
+export interface CarData {
+  id: string;
+  startPos: [number, number];
+  endPos: [number, number];
+  color: string;
+}
+
 export interface CityState {
   grid: CityTile[][];
   gridSize: number;
@@ -32,6 +39,7 @@ export interface CityState {
   selectedTool: ZoneType;
   isPlaying: boolean;
   hoveredBuilding: CityTile | null;
+  cars: CarData[];
 }
 
 export interface BuildingConfig {

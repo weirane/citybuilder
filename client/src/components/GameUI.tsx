@@ -185,6 +185,15 @@ export default function GameUI() {
                 <Button onClick={resetCity} size="sm" variant="outline">
                   <RotateCcw className="w-4 h-4" />
                 </Button>
+                
+                <Button 
+                  onClick={() => useCityState.getState().spawnCar()} 
+                  size="sm" 
+                  variant="outline"
+                  title="Spawn a car on roads"
+                >
+                  🚗
+                </Button>
               </div>
             </div>
           </CardContent>
