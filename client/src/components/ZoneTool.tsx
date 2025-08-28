@@ -6,30 +6,19 @@ import * as THREE from 'three';
 
 export default function ZoneTool() {
   const { selectedTool, placeZone, demolishZone } = useCityState();
-  const { raycaster, camera, scene } = useThree();
+  const { raycaster, camera } = useThree();
   const [hoveredTile, setHoveredTile] = useState<{ x: number; z: number } | null>(null);
   const [isMouseDown, setIsMouseDown] = useState(false);
-  const meshRef = useRef<THREE.Mesh>(null);
-
-  // Create invisible ground plane for raycasting
-  const groundGeometry = new THREE.PlaneGeometry(40, 40);
-  const groundMaterial = new THREE.MeshBasicMaterial({ visible: false });
-  const groundMesh = new THREE.Mesh(groundGeometry, groundMaterial);
-  groundMesh.rotation.x = -Math.PI / 2;
-  groundMesh.position.set(0, 0, 0);
+  const groundRef = useRef<THREE.Mesh>(null);
 
   useFrame((state) => {
-    // Add ground to scene if not already added
-    if (!scene.getObjectByName('ground-raycast')) {
-      groundMesh.name = 'ground-raycast';
-      scene.add(groundMesh);
-    }
+    if (!groundRef.current) return;
 
     // Handle mouse interaction
     const mouse = state.mouse;
     raycaster.setFromCamera(mouse, camera);
     
-    const intersects = raycaster.intersectObject(groundMesh);
+    const intersects = raycaster.intersectObject(groundRef.current);
     
     if (intersects.length > 0) {
       const point = intersects[0].point;
@@ -82,6 +71,7 @@ export default function ZoneTool() {
     <>
       {/* Invisible clickable ground plane */}
       <mesh
+        ref={groundRef}
         position={[0, 0, 0]}
         rotation={[-Math.PI / 2, 0, 0]}
         onPointerDown={handlePointerDown}
