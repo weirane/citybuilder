@@ -25,14 +25,12 @@ export default function ZoneTool() {
       const x = Math.floor(point.x + 10);
       const z = Math.floor(point.z + 10);
       
-      console.log(`Mouse at: ${point.x}, ${point.z} -> Grid: ${x}, ${z}`);
       
       if (x >= 0 && x < 20 && z >= 0 && z < 20) {
         setHoveredTile({ x, z });
         
         // Handle continuous painting while mouse is down
         if (isMouseDown) {
-          console.log(`Placing ${selectedTool} at ${x}, ${z}`);
           if (selectedTool === ZoneType.EMPTY) {
             demolishZone(x, z);
           } else {
@@ -49,17 +47,13 @@ export default function ZoneTool() {
 
   // Mouse event handlers
   const handlePointerDown = () => {
-    console.log(`Pointer down - Mouse down: true, Hovered tile:`, hoveredTile);
     setIsMouseDown(true);
     if (hoveredTile) {
-      console.log(`Attempting to place ${selectedTool} at ${hoveredTile.x}, ${hoveredTile.z}`);
       if (selectedTool === ZoneType.EMPTY) {
         demolishZone(hoveredTile.x, hoveredTile.z);
       } else {
         placeZone(hoveredTile.x, hoveredTile.z, selectedTool);
       }
-    } else {
-      console.log('No hovered tile found');
     }
   };
 

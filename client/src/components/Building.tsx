@@ -1,10 +1,24 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
-import { CityTile, BUILDING_CONFIGS } from '../lib/cityTypes';
+import { Text } from '@react-three/drei';
+import { CityTile, BUILDING_CONFIGS, ZoneType } from '../lib/cityTypes';
 
 interface BuildingProps {
   tile: CityTile;
 }
+
+const ZONE_LABELS = {
+  [ZoneType.EMPTY]: '',
+  [ZoneType.RESIDENTIAL]: 'RES',
+  [ZoneType.COMMERCIAL]: 'COM',
+  [ZoneType.INDUSTRIAL]: 'IND',
+  [ZoneType.ROAD]: 'ROAD',
+  [ZoneType.PARK]: 'PARK',
+  [ZoneType.POLICE]: 'POL',
+  [ZoneType.FIRE]: 'FIRE',
+  [ZoneType.HOSPITAL]: 'HOSP',
+  [ZoneType.SCHOOL]: 'SCH'
+};
 
 export default function Building({ tile }: BuildingProps) {
   const config = BUILDING_CONFIGS[tile.zoneType];
@@ -27,24 +41,43 @@ export default function Building({ tile }: BuildingProps) {
     return `rgb(${red}, ${green}, 0)`;
   }, [config.color, tile.happiness, tile.population]);
 
+  const label = ZONE_LABELS[tile.zoneType];
+
   return (
-    <mesh 
-      position={[tile.x - 10, actualHeight / 2, tile.z - 10]} 
-      castShadow 
-      receiveShadow
-    >
-      <boxGeometry args={[0.9, actualHeight, 0.9]} />
-      <meshLambertMaterial color={buildingColor} />
+    <group position={[tile.x - 10, 0, tile.z - 10]}>
+      <mesh 
+        position={[0, actualHeight / 2, 0]} 
+        castShadow 
+        receiveShadow
+      >
+        <boxGeometry args={[0.9, actualHeight, 0.9]} />
+        <meshLambertMaterial color={buildingColor} />
+      </mesh>
+      
+      {/* Building label */}
+      {label && tile.zoneType !== ZoneType.EMPTY && (
+        <Text
+          position={[0, actualHeight + 0.5, 0]}
+          fontSize={0.3}
+          color="white"
+          anchorX="center"
+          anchorY="middle"
+          outlineWidth={0.02}
+          outlineColor="black"
+        >
+          {label}
+        </Text>
+      )}
       
       {/* Happiness indicator for populated buildings */}
       {tile.population > 0 && (
-        <mesh position={[0, actualHeight / 2 + 0.1, 0]}>
+        <mesh position={[0, actualHeight + 0.1, 0]}>
           <sphereGeometry args={[0.1]} />
           <meshBasicMaterial 
             color={tile.happiness > 70 ? '#00ff00' : tile.happiness > 40 ? '#ffff00' : '#ff0000'} 
           />
         </mesh>
       )}
-    </mesh>
+    </group>
   );
 }
