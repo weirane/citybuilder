@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import * as THREE from 'three';
 import { Text } from '@react-three/drei';
 import { CityTile, BUILDING_CONFIGS, ZoneType } from '../lib/cityTypes';
@@ -22,6 +22,7 @@ const ZONE_LABELS = {
 
 export default function Building({ tile }: BuildingProps) {
   const config = BUILDING_CONFIGS[tile.zoneType];
+  const [isHovered, setIsHovered] = useState(false);
   
   // Calculate actual height based on building level
   const actualHeight = useMemo(() => {
@@ -49,20 +50,22 @@ export default function Building({ tile }: BuildingProps) {
         position={[0, actualHeight / 2, 0]} 
         castShadow 
         receiveShadow
+        onPointerEnter={() => setIsHovered(true)}
+        onPointerLeave={() => setIsHovered(false)}
       >
         <boxGeometry args={[0.9, actualHeight, 0.9]} />
         <meshLambertMaterial color={buildingColor} />
       </mesh>
       
-      {/* Building label */}
-      {label && tile.zoneType !== ZoneType.EMPTY && (
+      {/* Building label - only show on hover */}
+      {isHovered && label && tile.zoneType !== ZoneType.EMPTY && (
         <Text
           position={[0, actualHeight + 0.5, 0]}
-          fontSize={0.3}
+          fontSize={0.4}
           color="white"
           anchorX="center"
           anchorY="middle"
-          outlineWidth={0.02}
+          outlineWidth={0.03}
           outlineColor="black"
         >
           {label}
