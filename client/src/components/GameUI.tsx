@@ -220,7 +220,7 @@ export default function GameUI() {
       </div>
 
       {/* Controls Help */}
-      <div className="absolute bottom-4 right-4 pointer-events-auto">
+      <div className="absolute top-20 right-4 pointer-events-auto">
         <Card className="bg-black/80 text-white border-gray-600">
           <CardHeader>
             <CardTitle className="text-sm">Controls</CardTitle>
