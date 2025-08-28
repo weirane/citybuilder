@@ -54,7 +54,7 @@ export const BUILDING_CONFIGS: Record<ZoneType, BuildingConfig> = {
   },
   [ZoneType.RESIDENTIAL]: {
     zoneType: ZoneType.RESIDENTIAL,
-    color: '#00ff00', // Bright green
+    color: '#00cc00', // Forest green
     height: 2,
     cost: 100,
     populationCapacity: 20,
@@ -62,7 +62,7 @@ export const BUILDING_CONFIGS: Record<ZoneType, BuildingConfig> = {
   },
   [ZoneType.COMMERCIAL]: {
     zoneType: ZoneType.COMMERCIAL,
-    color: '#0080ff', // Bright blue
+    color: '#0066ff', // Royal blue
     height: 3,
     cost: 200,
     populationCapacity: 5,
@@ -70,7 +70,7 @@ export const BUILDING_CONFIGS: Record<ZoneType, BuildingConfig> = {
   },
   [ZoneType.INDUSTRIAL]: {
     zoneType: ZoneType.INDUSTRIAL,
-    color: '#ff4040', // Bright red
+    color: '#cc0000', // Dark red
     height: 2.5,
     cost: 300,
     populationCapacity: 10,
@@ -78,7 +78,7 @@ export const BUILDING_CONFIGS: Record<ZoneType, BuildingConfig> = {
   },
   [ZoneType.ROAD]: {
     zoneType: ZoneType.ROAD,
-    color: '#606060', // Dark gray
+    color: '#333333', // Charcoal
     height: 0.2,
     cost: 10,
     populationCapacity: 0,
@@ -86,7 +86,7 @@ export const BUILDING_CONFIGS: Record<ZoneType, BuildingConfig> = {
   },
   [ZoneType.PARK]: {
     zoneType: ZoneType.PARK,
-    color: '#40ff40', // Light green
+    color: '#66ff66', // Lime green
     height: 0.3,
     cost: 50,
     populationCapacity: 0,
@@ -94,7 +94,7 @@ export const BUILDING_CONFIGS: Record<ZoneType, BuildingConfig> = {
   },
   [ZoneType.POLICE]: {
     zoneType: ZoneType.POLICE,
-    color: '#8040ff', // Purple
+    color: '#6600cc', // Deep purple
     height: 2,
     cost: 500,
     populationCapacity: 5,
@@ -102,7 +102,7 @@ export const BUILDING_CONFIGS: Record<ZoneType, BuildingConfig> = {
   },
   [ZoneType.FIRE]: {
     zoneType: ZoneType.FIRE,
-    color: '#ff8000', // Orange
+    color: '#ff6600', // Bright orange
     height: 2,
     cost: 400,
     populationCapacity: 3,
@@ -110,7 +110,7 @@ export const BUILDING_CONFIGS: Record<ZoneType, BuildingConfig> = {
   },
   [ZoneType.HOSPITAL]: {
     zoneType: ZoneType.HOSPITAL,
-    color: '#ffff00', // Yellow
+    color: '#ffcc00', // Gold
     height: 3,
     cost: 800,
     populationCapacity: 15,
@@ -118,7 +118,7 @@ export const BUILDING_CONFIGS: Record<ZoneType, BuildingConfig> = {
   },
   [ZoneType.SCHOOL]: {
     zoneType: ZoneType.SCHOOL,
-    color: '#00ffff', // Cyan
+    color: '#00cccc', // Teal
     height: 2,
     cost: 600,
     populationCapacity: 8,
