@@ -31,6 +31,7 @@ export interface CityState {
   timeSpeed: number;
   selectedTool: ZoneType;
   isPlaying: boolean;
+  hoveredBuilding: CityTile | null;
 }
 
 export interface BuildingConfig {

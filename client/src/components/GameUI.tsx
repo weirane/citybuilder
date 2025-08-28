@@ -55,6 +55,7 @@ export default function GameUI() {
     timeSpeed,
     selectedTool,
     isPlaying,
+    hoveredBuilding,
     selectTool,
     togglePlay,
     setTimeSpeed,
@@ -124,6 +125,21 @@ export default function GameUI() {
                   <div className="text-sm text-gray-400">Time</div>
                   <div className="text-lg font-bold">{formatTime(time)}</div>
                 </div>
+                
+                {/* Hovered Building Info */}
+                {hoveredBuilding && hoveredBuilding.zoneType !== ZoneType.EMPTY && (
+                  <div className="text-center border-l border-gray-600 pl-6">
+                    <div className="text-sm text-gray-400">Building</div>
+                    <div className="text-lg font-bold text-blue-400">
+                      {toolNames[hoveredBuilding.zoneType]}
+                    </div>
+                    {hoveredBuilding.population > 0 && (
+                      <div className="text-xs text-gray-400">
+                        Pop: {hoveredBuilding.population} | Happy: {Math.floor(hoveredBuilding.happiness)}%
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
               
               <div className="flex items-center space-x-2">

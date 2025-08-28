@@ -18,6 +18,9 @@ interface CityActions {
   // Update actions
   updateCity: () => void;
   resetCity: () => void;
+  
+  // Hover actions
+  setHoveredBuilding: (tile: CityTile | null) => void;
 }
 
 const INITIAL_BUDGET = 10000;
@@ -35,6 +38,7 @@ export const useCityState = create<CityState & CityActions>()(
     timeSpeed: 1,
     selectedTool: ZoneType.RESIDENTIAL,
     isPlaying: false,
+    hoveredBuilding: null,
 
     // Actions
     placeZone: (x: number, z: number, zoneType: ZoneType) => {
@@ -173,8 +177,13 @@ export const useCityState = create<CityState & CityActions>()(
         happiness: 50,
         time: 0,
         timeSpeed: 1,
-        isPlaying: false
+        isPlaying: false,
+        hoveredBuilding: null
       });
+    },
+
+    setHoveredBuilding: (tile: CityTile | null) => {
+      set({ hoveredBuilding: tile });
     }
   }))
 );
