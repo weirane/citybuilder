@@ -11,14 +11,14 @@ interface BuildingProps {
 export default function Building({ tile }: BuildingProps) {
   const config = BUILDING_CONFIGS[tile.zoneType];
   const { setHoveredBuilding } = useCityState();
-  
+
   // Calculate actual height based on building level
   const actualHeight = useMemo(() => {
     return config.height * Math.max(1, tile.buildingLevel);
   }, [config.height, tile.buildingLevel]);
 
   // Always use the base building color to keep types distinct
-  const buildingColor = config.color;
+  const building_color = config.color;
 
 
   const renderBuilding = () => {
@@ -37,11 +37,11 @@ export default function Building({ tile }: BuildingProps) {
           <group>
             <mesh {...commonProps}>
               <boxGeometry args={[0.9, actualHeight, 0.9]} />
-              <meshLambertMaterial color={buildingColor} />
+              <meshLambertMaterial color={building_color} />
             </mesh>
             <mesh position={[0, actualHeight + 0.2, 0]} {...commonProps}>
               <coneGeometry args={[0.6, 0.4, 4]} />
-              <meshLambertMaterial color={buildingColor} />
+              <meshLambertMaterial color={building_color} />
             </mesh>
           </group>
         );
@@ -51,7 +51,7 @@ export default function Building({ tile }: BuildingProps) {
         return (
           <mesh {...commonProps}>
             <cylinderGeometry args={[0.45, 0.45, actualHeight, 8]} />
-            <meshLambertMaterial color={buildingColor} />
+            <meshLambertMaterial color={building_color} />
           </mesh>
         );
 
@@ -60,7 +60,7 @@ export default function Building({ tile }: BuildingProps) {
         return (
           <mesh {...commonProps}>
             <boxGeometry args={[0.9, actualHeight, 1.2]} />
-            <meshLambertMaterial color={buildingColor} />
+            <meshLambertMaterial color={building_color} />
           </mesh>
         );
 
@@ -68,35 +68,35 @@ export default function Building({ tile }: BuildingProps) {
         // Multiple small spheres (trees)
         return (
           <group>
-            <mesh 
+            <mesh
               position={[0.2, 0.2, 0.2]}
-              castShadow 
+              castShadow
               receiveShadow
               onPointerEnter={() => setHoveredBuilding(tile)}
               onPointerLeave={() => setHoveredBuilding(null)}
             >
               <sphereGeometry args={[0.2]} />
-              <meshLambertMaterial color={buildingColor} />
+              <meshLambertMaterial color={building_color} />
             </mesh>
-            <mesh 
+            <mesh
               position={[-0.2, 0.2, -0.2]}
-              castShadow 
+              castShadow
               receiveShadow
               onPointerEnter={() => setHoveredBuilding(tile)}
               onPointerLeave={() => setHoveredBuilding(null)}
             >
               <sphereGeometry args={[0.15]} />
-              <meshLambertMaterial color={buildingColor} />
+              <meshLambertMaterial color={building_color} />
             </mesh>
-            <mesh 
+            <mesh
               position={[0.1, 0.2, -0.3]}
-              castShadow 
+              castShadow
               receiveShadow
               onPointerEnter={() => setHoveredBuilding(tile)}
               onPointerLeave={() => setHoveredBuilding(null)}
             >
               <sphereGeometry args={[0.18]} />
-              <meshLambertMaterial color={buildingColor} />
+              <meshLambertMaterial color={building_color} />
             </mesh>
           </group>
         );
@@ -106,7 +106,7 @@ export default function Building({ tile }: BuildingProps) {
         return (
           <mesh {...commonProps}>
             <cylinderGeometry args={[0.45, 0.45, actualHeight, 8]} />
-            <meshLambertMaterial color={buildingColor} />
+            <meshLambertMaterial color={building_color} />
           </mesh>
         );
 
@@ -115,7 +115,7 @@ export default function Building({ tile }: BuildingProps) {
         return (
           <mesh {...commonProps}>
             <coneGeometry args={[0.45, actualHeight, 6]} />
-            <meshLambertMaterial color={buildingColor} />
+            <meshLambertMaterial color={building_color} />
           </mesh>
         );
 
@@ -125,11 +125,11 @@ export default function Building({ tile }: BuildingProps) {
           <group>
             <mesh {...commonProps}>
               <boxGeometry args={[0.9, actualHeight, 0.3]} />
-              <meshLambertMaterial color={buildingColor} />
+              <meshLambertMaterial color={building_color} />
             </mesh>
             <mesh {...commonProps}>
               <boxGeometry args={[0.3, actualHeight, 0.9]} />
-              <meshLambertMaterial color={buildingColor} />
+              <meshLambertMaterial color={building_color} />
             </mesh>
           </group>
         );
@@ -139,7 +139,7 @@ export default function Building({ tile }: BuildingProps) {
         return (
           <mesh {...commonProps}>
             <sphereGeometry args={[0.45, 8, 6]} />
-            <meshLambertMaterial color={buildingColor} />
+            <meshLambertMaterial color={building_color} />
           </mesh>
         );
 
@@ -148,7 +148,7 @@ export default function Building({ tile }: BuildingProps) {
         return (
           <mesh {...commonProps}>
             <boxGeometry args={[0.9, actualHeight, 0.9]} />
-            <meshLambertMaterial color={buildingColor} />
+            <meshLambertMaterial color={building_color} />
           </mesh>
         );
 
@@ -157,7 +157,7 @@ export default function Building({ tile }: BuildingProps) {
         return (
           <mesh {...commonProps}>
             <boxGeometry args={[0.9, actualHeight, 0.9]} />
-            <meshLambertMaterial color={buildingColor} />
+            <meshLambertMaterial color={building_color} />
           </mesh>
         );
     }
@@ -166,13 +166,13 @@ export default function Building({ tile }: BuildingProps) {
   return (
     <group position={[tile.x - 10, 0, tile.z - 10]}>
       {renderBuilding()}
-      
+
       {/* Happiness indicator for populated buildings */}
       {tile.population > 0 && (
         <mesh position={[0, actualHeight + 0.1, 0]}>
           <sphereGeometry args={[0.1]} />
-          <meshBasicMaterial 
-            color={tile.happiness > 70 ? '#00ff00' : tile.happiness > 40 ? '#ffff00' : '#ff0000'} 
+          <meshBasicMaterial
+            color={tile.happiness > 70 ? '#00ff00' : tile.happiness > 40 ? '#ffff00' : '#ff0000'}
           />
         </mesh>
       )}
